@@ -2,7 +2,7 @@
 
 **Documentation, evidence and reproducible setup for the Media Foundation NV12 fix included in Whisky's Wine Libraries v4.9.0-beta.1.**
 
-[中文完整文章（PDF）](docs/article.pdf) · [DOCX](docs/article.docx) · [Markdown](docs/article.md) · [Research notes](research/README.md)
+[One-click installer](#one-click-installer-v010-preview) · [安装说明（中文）](docs/INSTALL.zh-CN.md) · [中文完整文章（PDF）](docs/article.pdf) · [DOCX](docs/article.docx) · [Markdown](docs/article.md) · [Research notes](research/README.md)
 
 ![After the fix: the opening credits video renders in full colour](docs/images/04-fixed-credits.jpg)
 
@@ -19,6 +19,38 @@ The upstream fix is in **Wine Libraries v4.9.0-beta.1 (Wine 11.23)**, built by t
 - `0010-winegstreamer-disable-D3D-awareness-on-macOS.patch` — report `MF_SA_D3D_AWARE` and `MF_SA_D3D11_AWARE` as `FALSE` on macOS. The decoder outputs CPU NV12 samples and UE consumes them directly, so the D3D11 NV12 staging path is never used.
 
 The actual fix is **not authored in this repository**. This repository documents, reproduces and tests the upstream community fix. See [Credits](#credits).
+
+## One-click installer (v0.1.0 preview)
+
+**[Download WhiskyFix-0.1.0.zip](https://github.com/KryptonKara/whisky-ue5-video-fix/releases/download/v0.1.0/WhiskyFix-0.1.0.zip)** (preview) or clone this repository. The installer is **[`install.command`](install.command)** — a self-contained shell script. Unzip it and double-click `install.command` in Finder.
+
+What it does:
+
+- checks for Apple Silicon and macOS 15 or later, and installs Rosetta 2 if it is missing;
+- installs **Whisky 3.10.6** from the official community-fork DMG (SHA-256 pinned) if Whisky is missing or older;
+- downloads **Wine Libraries v4.9.0-beta.1**, verifies its SHA-256, backs up an older engine, installs the new engine and writes Whisky's beta-engine record;
+- creates a Whisky bottle (default name **`WhiskyFix`**) configured with the **DXVK** backend and Launcher Compatibility;
+- downloads Valve's official Windows `SteamSetup.exe` and installs it silently (`/S`) into the bottle;
+- opens Whisky when finished.
+
+What it cannot do:
+
+- **It cannot sign in to Steam, buy/install the game, or handle Steam Guard.** After the installer finishes, open Whisky → `WhiskyFix` → launch Steam, sign in, install your game, and launch it. This is the one manual step; it is intentional and unavoidable.
+- It does not bundle Apple GPTK/D3DMetal, Steam, game files, or your account. The D3DMetal path is available separately through Whisky's own GPTK import.
+
+Usage:
+
+```bash
+./install.command                                      # default bottle "WhiskyFix", Steam included
+./install.command --skip-steam                         # engine + bottle only
+./install.command --bottle "MyGames"                   # choose a bottle name
+./install.command --engine-tarball ./Libraries.tar.gz  # use a local engine archive
+./install.command --whisky-dmg ./Whisky-3.10.6.dmg     # use a local Whisky DMG
+```
+
+macOS Gatekeeper may block a downloaded `.command` the first time. Right-click it → **Open**, or go to **System Settings → Privacy & Security → Open Anyway**. The script may ask for your administrator password when installing Rosetta 2 or copying Whisky into `/Applications`.
+
+**Testing status:** On 2026-12-17 the v0.1.0 preview was tested on the M5 Pro machine with an existing Whisky 3.10.6: engine detection and beta-record handling, creation of a fresh test bottle with DXVK + Launcher Compatibility, running a Windows command in that bottle, and silent Steam installation all completed. The engine download path on a completely clean macOS user account is still pending verification; treat this as a **preview**.
 
 ## Verified configuration
 
@@ -52,7 +84,7 @@ As far as I know, this is **the first public report of this game running on macO
 
 ## Reproduce it manually
 
-> An automated installer script is planned (see [Roadmap](#roadmap)). These are the steps I actually performed for the verified run.
+> The [one-click installer](#one-click-installer-v010-preview) automates these steps. Below are the manual steps I originally performed for the verified run.
 
 1. Use an **Apple Silicon Mac** with macOS 15 or later. Whisky's Wine engine is x86_64; Rosetta 2 is required.
 2. Install **Whisky 3.10.6** (community fork `frankea/Whisky`).
@@ -86,6 +118,7 @@ For full code snippets, logs and the debugging story, read the [Chinese article]
 ## Repository layout
 
 ```text
+install.command             One-click online installer (v0.1.0 preview)
 docs/                       Technical article (PDF / DOCX / Markdown) and screenshots
 research/                   Historical debugging notes, patches and probe source
   README.md                 What was tried before finding the upstream fix
@@ -109,7 +142,7 @@ They are **not required** to reproduce the working setup. Use the upstream 4.9.0
 
 - [x] Reproduce the fixed video path on Whisky 3.10.6 + Wine Libraries v4.9.0-beta.1
 - [x] Publish the technical write-up and evidence
-- [ ] `install.command`: online installer (Whisky + beta engine, SHA-verified)
+- [x] `install.command` v0.1.0 preview: Whisky + beta engine + DXVK bottle + silent Steam
 - [ ] Clean-machine verification (fresh macOS user, empty Whisky engine directory)
 - [ ] Optional offline DMG / custom Whisky release
 - [ ] Independent D3DMetal reproduction on this game
@@ -130,7 +163,9 @@ My contribution here is the reproduction, the investigation notes, the D3D11/NV1
 
 根因是 macOS 版 Wine 的 `CW HACK 26265` 隐藏了 UE5 唯一接受的 NV12 输出，同时 `MF_SA_D3D11_AWARE` 把 UE 引向 D3DMetal 无法创建的 NV12 staging texture。最终修复来自社区的 **Whisky Wine Libraries v4.9.0-beta.1**（补丁 0009 + 0010）：NV12 改为最后提供，并在 macOS 上关闭 D3D awareness，让 UE 直接消费 CPU 的 NV12 样本。
 
-完整中文长文见 [docs/article.pdf](docs/article.pdf) 或 [docs/article.docx](docs/article.docx)。我的实测环境是 Whisky 3.10.6 + v4.9.0-beta.1 + DXVK；D3DMetal 路径由 PR 作者验证。安装脚本正在制作中。
+完整中文长文见 [docs/article.pdf](docs/article.pdf) 或 [docs/article.docx](docs/article.docx)。我的实测环境是 Whisky 3.10.6 + v4.9.0-beta.1 + DXVK；D3DMetal 路径由 PR 作者验证。
+
+一键安装脚本是 [`install.command`](install.command)（v0.1.0 预览版）：双击后会安装 Rosetta 2（如缺失）、Whisky 3.10.6、beta 引擎、创建一个 DXVK 瓶，并静默安装 Steam。**Steam 登录和游戏安装仍需手动完成**（无法自动化，也不应自动化）。脚本已在现有环境上做过一次新瓶验证；干净 macOS 用户下的完整测试仍在进行中。
 
 ## License
 
