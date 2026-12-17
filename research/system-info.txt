@@ -1,0 +1,24 @@
+== system ==
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+arm64
+Apple M5 Pro
+
+== CrossOver ==
+26.3 app: 26.3
+Preview app build: 20261111
+
+== bottle (Steam) key settings ==
+"Version" = "27.0.0.41303"
+"WindowsVersion" = "win11"
+"Preview" = "1"
+"CX_GRAPHICS_BACKEND" = "d3dmetal"
+"D3DM_ENABLE_METALFX" = "1"
+"WINEMSYNC" = "1"
+
+== which winegstreamer the game process used ==
+Preview.app/Contents/SharedSupport/CrossOver/lib/wine/x86_64-unix/winegstreamer.so (Preview kernel)
+
+== game ==
+UE5 Win64 Shipping title (name withheld)

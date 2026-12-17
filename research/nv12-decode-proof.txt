@@ -1,0 +1,75 @@
+msync: bootstrapped mach port on wine-11d6501-msync.
+msync: up and running.
+=== want NV12 ===
+create hr=0x00000000
+SetInputType hr=0x00000000
+  offered[0] = 3231564e
+SetOutputType hr=0x00000000
+out info flags=0x7 cbSize=1843200
+input #0 (692 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #1 (30 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #2 (9 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #3 (23722 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #4 (15871 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #5 (11433 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #6 (10621 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #7 (13455 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #8 (10726 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #9 (13264 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #10 (13746 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #11 (14144 B) hr=0x00000000
+   output hr=0xC00D6D61
+input #12 (10374 B) hr=0x00000000
+   GOT FIRST FRAME
+input #13 (14757 B) hr=0x00000000
+input #14 (10264 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #15 (14731 B) hr=0x00000000
+input #16 (10491 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #17 (10724 B) hr=0x00000000
+input #18 (15081 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #19 (12002 B) hr=0x00000000
+input #20 (10709 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #21 (10876 B) hr=0x00000000
+input #22 (14932 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #23 (12565 B) hr=0x00000000
+input #24 (10725 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #25 (10858 B) hr=0x00000000
+input #26 (14454 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #27 (10709 B) hr=0x00000000
+input #28 (14590 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #29 (12624 B) hr=0x00000000
+input #30 (10905 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #31 (10838 B) hr=0x00000000
+input #32 (14664 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #33 (10590 B) hr=0x00000000
+input #34 (15437 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #35 (11003 B) hr=0x00000000
+input #36 (10566 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #37 (14861 B) hr=0x00000000
+input #38 (10246 B) hr=0x00000000
+   output hr=0xC00D6D72
+input #39 (15744 B) hr=0x00000000
+RESULT: fed=40 frames=30

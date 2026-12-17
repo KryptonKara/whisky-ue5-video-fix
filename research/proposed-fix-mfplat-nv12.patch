@@ -1,0 +1,55 @@
+--- a/dlls/mfplat/buffer.c
++++ b/dlls/mfplat/buffer.c
+@@ -1003,7 +1003,25 @@
+     HRESULT hr;
+ 
+     if (FAILED(hr = dxgi_surface_buffer_create_readback_texture(buffer)))
++    {
++        D3D11_TEXTURE2D_DESC desc;
++
++        ID3D11Texture2D_GetDesc(buffer->dxgi_surface.texture, &desc);
++        /* Some backends (e.g. D3DMetal) cannot create an NV12 STAGING texture,
++         * which makes the readback path fail even though the device can upload
++         * the plane data directly. For write-only access, use UpdateSubresource
++         * in unmap() instead of the staging texture. */
++        if (flags == MF2DBuffer_LockFlags_Write && desc.Format == DXGI_FORMAT_NV12)
++        {
++            if (!(buffer->dxgi_surface.map_desc.pData = malloc(buffer->_2d.plane_size)))
++                return E_OUTOFMEMORY;
++
++            buffer->dxgi_surface.map_desc.RowPitch = buffer->_2d.width;
++            buffer->dxgi_surface.map_desc.DepthPitch = buffer->_2d.plane_size;
++            return S_OK;
++        }
+         return hr;
++    }
+ 
+     ID3D11Texture2D_GetDevice(buffer->dxgi_surface.texture, &device);
+     ID3D11Device_GetImmediateContext(device, &immediate_context);
+@@ -1031,6 +1049,26 @@
+ {
+     ID3D11DeviceContext *immediate_context;
+     ID3D11Device *device;
++
++    /* dxgi_surface_buffer_map() fell back to a linear buffer when the staging
++     * texture could not be created. Upload it here. */
++    if (!buffer->dxgi_surface.rb_texture && buffer->dxgi_surface.map_desc.pData)
++    {
++        ID3D11Texture2D_GetDevice(buffer->dxgi_surface.texture, &device);
++        ID3D11Device_GetImmediateContext(device, &immediate_context);
++        if (flags == MF2DBuffer_LockFlags_Write || flags == MF2DBuffer_LockFlags_ReadWrite)
++            ID3D11DeviceContext_UpdateSubresource(immediate_context,
++                    (ID3D11Resource *)buffer->dxgi_surface.texture,
++                    buffer->dxgi_surface.sub_resource_idx, NULL,
++                    buffer->dxgi_surface.map_desc.pData,
++                    buffer->dxgi_surface.map_desc.RowPitch,
++                    buffer->_2d.width * buffer->_2d.height);
++        free(buffer->dxgi_surface.map_desc.pData);
++        memset(&buffer->dxgi_surface.map_desc, 0, sizeof(buffer->dxgi_surface.map_desc));
++        ID3D11DeviceContext_Release(immediate_context);
++        ID3D11Device_Release(device);
++        return;
++    }
+ 
+     ID3D11Texture2D_GetDevice(buffer->dxgi_surface.texture, &device);
+     ID3D11Device_GetImmediateContext(device, &immediate_context);

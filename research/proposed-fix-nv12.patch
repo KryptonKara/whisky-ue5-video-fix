@@ -1,0 +1,19 @@
+--- a/dlls/winegstreamer/video_decoder.c
++++ b/dlls/winegstreamer/video_decoder.c
+@@ -604,16 +604,6 @@
+         return MF_E_TRANSFORM_TYPE_NOT_SET;
+     if (index >= decoder->output_type_count)
+         return MF_E_NO_MORE_TYPES;
+-
+-    /* CW HACK 26265 */
+-    if (is_macos() && IsEqualGUID(decoder->output_types[index], &MFVideoFormat_NV12))
+-    {
+-        WARN("Skipping NV12 output format\n");
+-        index++;
+-
+-        if (index >= decoder->output_type_count)
+-            return MF_E_NO_MORE_TYPES;
+-    }
+ 
+     return create_output_media_type(decoder, decoder->output_types[index], NULL, type);
+ }

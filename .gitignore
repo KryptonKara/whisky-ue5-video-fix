@@ -1,0 +1,12 @@
+.DS_Store
+*.dll
+*.exe
+*.dmg
+*.tar.gz
+*.zip
+vendor/
+engine/
+node_modules/
+.venv/
+.env
+.env.*

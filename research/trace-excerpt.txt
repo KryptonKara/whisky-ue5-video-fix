@@ -1,0 +1,84 @@
+# CrossOver trace excerpt - a UE5 title (name withheld) (app NNNNNNN)
+# one representative play attempt, from --debugmsg +mfplat +mf,+mfplay
+# captured on CrossOver Preview 20261111 (27.0.0.41303), macOS 27.2.1 arm64
+
+359071.871:0978:05c0:trace:mfplat:MFCreateDXGIDeviceManager Created device manager: 0000000000DB0D00, token: 359071871.
+359071.871:0978:05c0:trace:mfplat:dxgi_device_manager_ResetDevice 0000000000DB0D00, 00007F8951A6A410, 359071871.
+359071.871:0978:05c0:trace:mfplat:transform_ProcessMessage iface 0000000000DB2018, message 0x2, param db0d00.
+359071.871:0978:05c0:trace:mfplat:sample_allocator_SetDirectXManager 0000000024F65B90, 0000000000DB0D00.
+359071.871:0978:05c0:trace:mfplat:dxgi_device_manager_QueryInterface 0000000000DB0D00, {eb533d5d-2db6-40f8-97a9-494692014f07}, 000000003E42F6D0.
+359071.871:0978:05c0:trace:mfplat:dxgi_device_manager_AddRef 0000000000DB0D00, refcount 2.
+359071.871:0978:05c0:trace:mfplat:sample_allocator_UninitializeSampleAllocator 0000000024F65B90.
+359071.871:0978:05c0:trace:mfplat:mfattributes_Release 000000000D291D20, refcount 1.
+359071.871:0978:05c0:trace:mfplat:unknown_AddRef iface 0000000000DB2010 increasing refcount to 2.
+359071.871:0978:05c0:fixme:mfplat:transform_GetAttributes iface 0000000000DB2018, attributes 000000003E42F8D8 semi-stub!
+359071.871:0978:05c0:trace:mfplat:mfattributes_AddRef 000000000D291D20, refcount 2.
+359071.871:0978:05c0:trace:mfplat:mfattributes_SetUINT32 000000000D291D20, MF_LOW_LATENCY, 1.
+359071.871:0978:05c0:trace:mfplat:MFCreateMediaType 000000003E42F8D0.
+359071.871:0978:05c0:trace:mfplat:MFCreateMediaType Created media type 000000000D2A56D0.
+359071.871:0978:05c0:trace:mfplat:mediatype_SetGUID 000000000D2A56D0, MF_MT_MAJOR_TYPE, MFMediaType_Video.
+359071.871:0978:05c0:trace:mfplat:mediatype_SetGUID 000000000D2A56D0, MF_MT_SUBTYPE, MFVideoFormat_H264.
+359071.871:0978:05c0:trace:mfplat:mediatype_SetUINT32 000000000D2A56D0, MF_MT_INTERLACE_MODE, 2.
+359071.871:0978:05c0:trace:mfplat:mediatype_SetBlob 000000000D2A56D0, MF_MT_USER_DATA, 00007FE4C013DB40, 33.
+359071.871:0978:05c0:trace:mfplat:transform_SetInputType iface 0000000000DB2018, id 0, type 000000000D2A56D0, flags 0.
+359071.871:0978:05c0:trace:mfplat:mediatype_GetGUID 000000000D2A56D0, MF_MT_MAJOR_TYPE, 000000003E42F850.
+359071.871:0978:05c0:trace:mfplat:mediatype_GetGUID 000000000D2A56D0, MF_MT_SUBTYPE, 000000003E42F840.
+359071.871:0978:05c0:trace:mfplat:mediatype_AddRef 000000000D2A56D0, refcount 2.
+359071.871:0978:05c0:trace:mfplat:mediatype_GetUINT64 000000000D2A56D0, MF_MT_FRAME_SIZE, 000000003E42F838.
+359071.871:0978:05c0:trace:mfplat:transform_GetOutputAvailableType iface 0000000000DB2018, id 0, index 0, type 000000003E42F830.
+359071.871:0978:05c0:warn:mfplat:transform_GetOutputAvailableType Skipping NV12 output format
+359071.871:0978:05c0:trace:module:LdrResolveDelayLoadedAPI (00006FFFF5A30000, 00006FFFF5A7FB60, 0000000000000000, 00006FFFFE36D564, 00006FFFF5A853D8, 0x00000000)
+359071.871:0978:05c0:trace:mfplat:MFCreateVideoMediaTypeFromSubtype {32315659-0000-0010-8000-00aa00389b71}, 000000003E42F738.
+359071.871:0978:05c0:trace:mfplat:mediatype_SetGUID 000000000D2A5750, MF_MT_MAJOR_TYPE, MFMediaType_Video.
+359071.871:0978:05c0:trace:mfplat:mediatype_SetGUID 000000000D2A5750, MF_MT_SUBTYPE, MFVideoFormat_YV12.
+359071.871:0978:05c0:trace:mfplat:mediatype_GetUINT64 000000000D2A5650, MF_MT_FRAME_SIZE, 000000003E42F740.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetUINT64 000000000D2A5758, MF_MT_FRAME_SIZE, 78000000438.
+359071.871:0978:05c0:trace:mfplat:mediatype_GetUINT64 000000000D2A5650, MF_MT_FRAME_RATE, 000000003E42F740.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetUINT64 000000000D2A5758, MF_MT_FRAME_RATE, 7530000003e9.
+359071.871:0978:05c0:trace:mfplat:mediatype_GetUINT64 000000000D2A5650, MF_MT_PIXEL_ASPECT_RATIO, 000000003E42F740.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetUINT64 000000000D2A5758, MF_MT_PIXEL_ASPECT_RATIO, 100000001.
+359071.871:0978:05c0:trace:module:LdrResolveDelayLoadedAPI (00006FFFF5A30000, 00006FFFF5A7FB60, 0000000000000000, 00006FFFFE36D564, 00006FFFF5A85370, 0x00000000)
+359071.871:0978:05c0:trace:mfplat:MFCalculateImageSize MFVideoFormat_YV12, 1920, 1080, 000000003E42F734.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetUINT32 000000000D2A5758, MF_MT_SAMPLE_SIZE, 3110400.
+359071.871:0978:05c0:trace:module:LdrResolveDelayLoadedAPI (00006FFFF5A30000, 00006FFFF5A7FB60, 0000000000000000, 00006FFFFE36D564, 00006FFFF5A853F8, 0x00000000)
+359071.871:0978:05c0:trace:mfplat:MFGetStrideForBitmapInfoHeader "YV12", 1920, 000000003E42F75C.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetUINT32 000000000D2A5758, MF_MT_DEFAULT_STRIDE, 1920.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetUINT32 000000000D2A5758, MF_MT_VIDEO_NOMINAL_RANGE, 2.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetUINT32 000000000D2A5758, MF_MT_INTERLACE_MODE, 7.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetUINT32 000000000D2A5758, MF_MT_ALL_SAMPLES_INDEPENDENT, 1.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetUINT32 000000000D2A5758, MF_MT_VIDEO_ROTATION, 0.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetUINT32 000000000D2A5758, MF_MT_FIXED_SIZE_SAMPLES, 1.
+359071.871:0978:05c0:trace:mfplat:mediatype_GetBlob 000000000D2A5650, MF_MT_MINIMUM_DISPLAY_APERTURE, 000000003E42F748, 16, 000000003E42F734.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetBlob 000000000D2A5758, MF_MT_MINIMUM_DISPLAY_APERTURE, 000000003E42F748, 16.
+359071.871:0978:05c0:trace:mfplat:mediatype_GetBlob 000000000D2A5650, MF_MT_GEOMETRIC_APERTURE, 000000003E42F748, 16, 000000003E42F734.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetBlob 000000000D2A5758, MF_MT_GEOMETRIC_APERTURE, 000000003E42F748, 16.
+359071.871:0978:05c0:trace:mfplat:mediatype_GetBlob 000000000D2A5650, MF_MT_PAN_SCAN_APERTURE, 000000003E42F748, 16, 000000003E42F734.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetBlob 000000000D2A5758, MF_MT_PAN_SCAN_APERTURE, 000000003E42F748, 16.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_GetGUID 000000000D2A5758, MF_MT_MAJOR_TYPE, 000000003E42F848.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_GetGUID 000000000D2A5758, MF_MT_SUBTYPE, 000000003E42F858.
+359071.871:0978:05c0:trace:mfplat:mediatype_Release 000000000D2A5750, refcount 0.
+359071.871:0978:05c0:trace:mfplat:transform_GetOutputAvailableType iface 0000000000DB2018, id 0, index 0x1, type 000000003E42F830.
+359071.871:0978:05c0:trace:mfplat:MFCreateVideoMediaTypeFromSubtype {32315659-0000-0010-8000-00aa00389b71}, 000000003E42F738.
+359071.871:0978:05c0:trace:mfplat:mediatype_SetGUID 000000000D2A5750, MF_MT_MAJOR_TYPE, MFMediaType_Video.
+359071.871:0978:05c0:trace:mfplat:mediatype_SetGUID 000000000D2A5750, MF_MT_SUBTYPE, MFVideoFormat_YV12.
+359071.871:0978:05c0:trace:mfplat:mediatype_GetUINT64 000000000D2A5650, MF_MT_FRAME_SIZE, 000000003E42F740.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetUINT64 000000000D2A5758, MF_MT_FRAME_SIZE, 78000000438.
+359071.871:0978:05c0:trace:mfplat:mediatype_GetUINT64 000000000D2A5650, MF_MT_FRAME_RATE, 000000003E42F740.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetUINT64 000000000D2A5758, MF_MT_FRAME_RATE, 7530000003e9.
+359071.871:0978:05c0:trace:mfplat:mediatype_GetUINT64 000000000D2A5650, MF_MT_PIXEL_ASPECT_RATIO, 000000003E42F740.
+359071.871:0978:05c0:trace:mfplat:video_mediatype_SetUINT64 000000000D2A5758, MF_MT_PIXEL_ASPECT_RATIO, 100000001.
+
+# --- all NV12 skips in this session ---
+359071.871:0978:05c0:warn:mfplat:transform_GetOutputAvailableType Skipping NV12 output format
+359085.863:0978:0510:warn:mfplat:transform_GetOutputAvailableType Skipping NV12 output format
+359087.312:0978:0830:warn:mfplat:transform_GetOutputAvailableType Skipping NV12 output format
+359088.614:0978:0904:warn:mfplat:transform_GetOutputAvailableType Skipping NV12 output format
+359093.239:0978:00e4:warn:mfplat:transform_GetOutputAvailableType Skipping NV12 output format
+359093.766:0978:077c:warn:mfplat:transform_GetOutputAvailableType Skipping NV12 output format
+359112.041:0978:0190:warn:mfplat:transform_GetOutputAvailableType Skipping NV12 output format
+
+# --- proof the title never sets an output type ---
+# trace:mfplat:transform_SetOutputType  -> 0 occurrences in the whole log
+# trace:mfplat:transform_ProcessInput   -> 0 occurrences
+# trace:mfplat:transform_ProcessOutput  -> 0 occurrences
+# wg_transform_create -> 21 (one per retry), wg_transform_push_data -> 0
