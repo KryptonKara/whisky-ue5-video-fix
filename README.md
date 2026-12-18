@@ -76,11 +76,14 @@ macOS Gatekeeper may block a downloaded `.command` the first time. Right-click i
 
 All five screenshots, with captions, are in [docs/images](docs/images) and in the [Chinese article](docs/article.pdf).
 
-## A first public Mac run?
+## Timeline — and this is not a "first" claim
 
-On **2026-12-16**, I ran 《酒鬼女神的酒诡》 (*PUKEY GODDESS SHOT TRICK* / *Drunken Goddess Reflux*, Steam AppID 4150720, UE5) on macOS with Whisky 3.10.6 + Wine Libraries 4.9.0-beta.1. The opening credits video and the character in the opening bar scene rendered correctly, with no green screen.
+- **2026-12-09** — I bought 《酒鬼女神的酒诡》 (*PUKEY GODDESS SHOT TRICK* / *Drunken Goddess Reflux*, Steam AppID 4150720, UE5) for macOS and could not get it to load/play. The video path was broken.
+- **The following days** — I tried to get it working, without a complete solution.
+- **2026-12-16** — With help, I reproduced the fix with Whisky 3.10.6 + Wine Libraries 4.9.0-beta.1. The opening credits video and the character in the opening bar scene rendered correctly, with no green screen. This was the first day *my own* copy worked, not the first day anyone got it working.
+- **2026-12-17** — Published this repository and the installer.
 
-As far as I know, this is **the first public report of this game running on macOS**. I have not found an earlier public record. If you know of one, please open an issue so the record can be corrected.
+**I was not the first person to report this game running successfully on macOS.** Other people had already reported successful runs before me. This repository is not a priority or "world's first" claim: it is my reproduction, technical write-up, investigation evidence, and automation. Credit for earlier successful reports belongs to those who made them.
 
 ## Reproduce it manually
 
@@ -159,7 +162,7 @@ My contribution here is the reproduction, the investigation notes, the D3D11/NV1
 
 ## 中文简介
 
-这里是《酒鬼女神的酒诡》在 Apple Silicon Mac 上用 Whisky 成功运行并正常播放 H.264 视频的复现记录。据我所知，这是该游戏**首个公开的 macOS 运行记录**；如果你知道更早的公开记录，欢迎开 issue 指正。
+这里是《酒鬼女神的酒诡》在 Apple Silicon Mac 上用 Whisky 成功运行并正常播放 H.264 视频的复现记录。时间线：我于 **2026-12-09** 购买游戏，当时加载/播放失败；过了几天（**12 月 16 日**）才在协助下完成复现并解决。**我不是第一个报告该游戏在 macOS 上运行成功的人**——此前已经有人报告过成功运行。这里只是我自己的复现记录、技术文章和安装脚本，不是首发或“世界第一个”的声明；更早成功报告的功劳属于他们。
 
 根因是 macOS 版 Wine 的 `CW HACK 26265` 隐藏了 UE5 唯一接受的 NV12 输出，同时 `MF_SA_D3D11_AWARE` 把 UE 引向 D3DMetal 无法创建的 NV12 staging texture。最终修复来自社区的 **Whisky Wine Libraries v4.9.0-beta.1**（补丁 0009 + 0010）：NV12 改为最后提供，并在 macOS 上关闭 D3D awareness，让 UE 直接消费 CPU 的 NV12 样本。
 
